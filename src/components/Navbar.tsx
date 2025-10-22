@@ -57,24 +57,28 @@ export default function Navbar() {
       transition={{ duration: 0.5, ease: "easeOut" }}
       className="w-full max-w-6xl mx-auto p-4 fixed top-0 left-0 right-0 z-40"
     >
-      <nav className="flex items-center justify-between bg-white/70 backdrop-blur-md rounded-full py-3 px-6 shadow-lg shadow-neutral-500/05 border border-neutral-200">
-        {/* Logo (Starts at 0.2s) */}
-        <motion.div
-          variants={itemVariants(0.2)}
-          initial="hidden"
-          animate="visible"
-          whileHover={{ scale: 1.05 }}
-        >
-          <Link href="/" className="flex items-center gap-2">
-            <Code className="text-black" />
-            <span className="font-bold text-lg text-neutral-900">
-              PROMPT-VERSE
-            </span>
-          </Link>
-        </motion.div>
+      {/* 1. This is the new grid layout */}
+      <nav className="relative grid grid-cols-[1fr_auto_1fr] items-center bg-white/70 backdrop-blur-md rounded-full py-3 px-6 shadow-lg shadow-neutral-500/05 border border-neutral-200">
+        
+        {/* Left: Logo (Column 1) */}
+        <div className="flex items-center justify-start">
+          <motion.div
+            variants={itemVariants(0.2)}
+            initial="hidden"
+            animate="visible"
+            whileHover={{ scale: 1.05 }}
+          >
+            <Link href="/" className="flex items-center gap-2">
+              <Code className="text-black" />
+              <span className="font-bold text-lg text-neutral-900">
+                PROMPT-VERSE
+              </span>
+            </Link>
+          </motion.div>
+        </div>
 
-        {/* Desktop Nav Links (Staggered load-in) */}
-        <div className="hidden md:flex items-center gap-6">
+        {/* Center: Nav Links (Column 2) */}
+        <div className="hidden md:flex items-center justify-center gap-6">
           <NavLink href="/" delay={0.3}>
             Explore
           </NavLink>
@@ -86,26 +90,27 @@ export default function Navbar() {
           </NavLink>
         </div>
 
-        {/* --- NEW Bouncing Activity Indicator --- */}
-        <motion.div
-          variants={itemVariants(0.6)} // Loads in last
-          initial="hidden"
-          animate="visible"
-          className="flex items-center justify-center w-10 h-10"
-        >
-          {/* Animated bounce */}
+        {/* Right: Dot Animation (Column 3) */}
+        <div className="flex items-center justify-end">
           <motion.div
-            className="w-3 h-3 bg-black rounded-full"
-            animate={{
-              y: ["30%", "-50%", "30%"], // Animate Y position up and down
-            }}
-            transition={{
-              duration: 1.2, // Faster duration for a "bouncier" feel
-              repeat: Infinity,
-              ease: "easeInOut",
-            }}
-          />
-        </motion.div>
+            variants={itemVariants(0.6)}
+            initial="hidden"
+            animate="visible"
+            className="flex items-center justify-center w-10 h-10"
+          >
+            <motion.div
+              className="w-3 h-3 bg-black rounded-full"
+              animate={{
+                y: ["30%", "-50%", "30%"],
+              }}
+              transition={{
+                duration: 1.2,
+                repeat: Infinity,
+                ease: "easeInOut",
+              }}
+            />
+          </motion.div>
+        </div>
       </nav>
     </motion.header>
   );
