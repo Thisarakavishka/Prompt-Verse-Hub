@@ -59,7 +59,6 @@ export default function Navbar() {
     >
       {/* 1. This is the new grid layout */}
       <nav className="relative grid grid-cols-[1fr_auto_1fr] items-center bg-white/70 backdrop-blur-md rounded-full py-3 px-6 shadow-lg shadow-neutral-500/05 border border-neutral-200">
-        
         {/* Left: Logo (Column 1) */}
         <div className="flex items-center justify-start">
           <motion.div
@@ -79,7 +78,7 @@ export default function Navbar() {
 
         {/* Center: Nav Links (Column 2) */}
         <div className="hidden md:flex items-center justify-center gap-6">
-          <NavLink href="/" delay={0.3}>
+          <NavLink href="/explore" delay={0.3}>
             Explore
           </NavLink>
           <NavLink href="/guides" delay={0.4}>
