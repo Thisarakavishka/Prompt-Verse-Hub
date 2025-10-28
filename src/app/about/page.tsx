@@ -2,7 +2,7 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { CheckCircle, Code, Users } from "lucide-react";
+import { CheckCircle } from "lucide-react"; // Removed Code and Users
 
 // --- Animation Variants ---
 const containerVariants = {
@@ -17,12 +17,20 @@ const containerVariants = {
 
 const fadeUpVariants = {
   hidden: { opacity: 0, y: 20 },
-  visible: { opacity: 1, y: 0, transition: { duration: 0.6, ease: "easeOut" as const} },
+  visible: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.6, ease: "easeOut" as const },
+  },
 };
 
 const stepVariants = {
   hidden: { opacity: 0, x: -20 },
-  visible: { opacity: 1, x: 0, transition: { duration: 0.5, ease: "easeOut" as const} },
+  visible: {
+    opacity: 1,
+    x: 0,
+    transition: { duration: 0.5, ease: "easeOut" as const },
+  },
 };
 
 export default function AboutPage() {
@@ -44,8 +52,9 @@ export default function AboutPage() {
         className="mt-4 text-lg text-neutral-600 text-center max-w-2xl mx-auto"
         variants={fadeUpVariants}
       >
-        PromptVerse was built on a simple idea: creativity shouldn't be a
-        secret. We're building a transparent, community-driven library to
+        {/* FIXED APOSTROPHES HERE */}
+        PromptVerse was built on a simple idea: creativity shouldn&apos;t be a
+        secret. We&apos;re building a transparent, community-driven library to
         help everyone learn the art of AI.
       </motion.p>
 
@@ -55,12 +64,12 @@ export default function AboutPage() {
         variants={fadeUpVariants}
       >
         <h2 className="text-3xl font-bold text-center">How It Works</h2>
-        <motion.ol
-          className="mt-8 space-y-6"
-          variants={containerVariants}
-        >
+        <motion.ol className="mt-8 space-y-6" variants={containerVariants}>
           <motion.li className="flex items-start gap-4" variants={stepVariants}>
-            <CheckCircle size={24} className="text-green-500 flex-shrink-0 mt-1" />
+            <CheckCircle
+              size={24}
+              className="text-green-500 flex-shrink-0 mt-1"
+            />
             <div>
               <h4 className="font-semibold text-lg">1. Explore & Discover</h4>
               <p className="text-neutral-600">
@@ -70,17 +79,25 @@ export default function AboutPage() {
             </div>
           </motion.li>
           <motion.li className="flex items-start gap-4" variants={stepVariants}>
-            <CheckCircle size={24} className="text-green-500 flex-shrink-0 mt-1" />
+            <CheckCircle
+              size={24}
+              className="text-green-500 flex-shrink-0 mt-1"
+            />
             <div>
               <h4 className="font-semibold text-lg">2. Learn & Create</h4>
               <p className="text-neutral-600">
-                Use what you've learned to create your own amazing images. Our
-                guides provide extra tips on lighting, style, and composition.
+                {/* FIXED APOSTROPHE HERE */}
+                Use what you&apos;ve learned to create your own amazing images.
+                Our guides provide extra tips on lighting, style, and
+                composition.
               </p>
             </div>
           </motion.li>
           <motion.li className="flex items-start gap-4" variants={stepVariants}>
-            <CheckCircle size={24} className="text-green-500 flex-shrink-0 mt-1" />
+            <CheckCircle
+              size={24}
+              className="text-green-500 flex-shrink-0 mt-1"
+            />
             <div>
               <h4 className="font-semibold text-lg">3. Share & Teach</h4>
               <p className="text-neutral-600">
@@ -92,7 +109,7 @@ export default function AboutPage() {
         </motion.ol>
       </motion.div>
 
-      {/* 3. Join Us CTA */}
+      {/* 3. Join Us CTA (Still commented out) */}
       {/* <motion.div
         className="mt-16 text-center"
         variants={fadeUpVariants}
