@@ -1,18 +1,20 @@
 "use client";
 
 import Image from "next/image";
-import { Copy, Heart, Bookmark, Check } from "lucide-react"; // Added Check icon
-import { motion, AnimatePresence } from "framer-motion"; // Added AnimatePresence
-import { useState } from "react"; // Added useState
-import { useRouter } from "next/navigation"; // Added useRouter
+import { Copy, Heart, Bookmark, Check } from "lucide-react";
+import { motion, AnimatePresence } from "framer-motion";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
 
 export type Prompt = {
-  id: number; // Keep as number if your data uses numbers
+  id: number;
   title: string;
   prompt: string;
   imageUrl: string;
   likes: number;
   creator: string;
+  model: string;
+  tags: string[];
 };
 
 type PromptCardProps = {
@@ -24,37 +26,22 @@ export default function PromptCard({ prompt }: PromptCardProps) {
   const router = useRouter();
 
   const handleCopy = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation(); // Prevent card navigation when clicking the button
+    e.stopPropagation();
     navigator.clipboard.writeText(prompt.prompt);
     setIsCopied(true);
-    // Reset the copied state after 2 seconds
     setTimeout(() => {
       setIsCopied(false);
     }, 2000);
   };
 
-  // --- Handlers to stop propagation on other buttons ---
-  const handleLike = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation();
-    // Add like logic here later
-    console.log("Liked!");
-  };
-
-  const handleBookmark = (e: React.MouseEvent<HTMLButtonElement>) => {
-    e.stopPropagation();
-    // Add bookmark logic here later
-    console.log("Bookmarked!");
-  };
-  // --- End Handlers ---
-
   const handleCardClick = () => {
-    router.push(`/prompt/${prompt.id}`); // Navigate to detail page
+    router.push(`/prompt/${prompt.id}`);
   };
 
   return (
-    // Added onClick for navigation and cursor-pointer
     <div
-      className="relative rounded-2xl overflow-hidden aspect-[3/4] group cursor-pointer"
+      // CHANGED: aspect-[4/5] -> aspect-square
+      className="relative rounded-4xl overflow-hidden aspect-square group cursor-pointer"
       onClick={handleCardClick}
     >
       {/* Background Image */}
@@ -63,37 +50,27 @@ export default function PromptCard({ prompt }: PromptCardProps) {
         alt={prompt.title}
         fill
         className="object-cover transition-transform duration-300 group-hover:scale-105"
+        sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
       />
 
-      {/* Top Icons (Like & Save) - Added stopPropagation */}
-      <div className="absolute top-4 right-4 flex flex-col gap-2 opacity-0 group-hover:opacity-100 transition-opacity">
-        <button
-          onClick={handleLike}
-          className="bg-white/20 backdrop-blur-md p-2 rounded-full text-white hover:bg-white/30 transition-colors"
-          aria-label="Like prompt"
-        >
-          <Heart size={18} />
-        </button>
-        <button
-          onClick={handleBookmark}
-          className="bg-white/20 backdrop-blur-md p-2 rounded-full text-white hover:bg-white/30 transition-colors"
-          aria-label="Bookmark prompt"
-        >
-          <Bookmark size={18} />
-        </button>
+      {/* Top Content */}
+      <div className="absolute top-4 left-4 z-10">
+        {" "}
+        {/* Positioned top-left */}
+        <p className="px-2.5 py-1 bg-black/50 backdrop-blur-md text-white text-xs font-medium rounded-full">
+          {" "}
+          {/* Badge styling */}
+          {prompt.model}
+        </p>
       </div>
 
       {/* Bottom Content */}
       <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent">
         <div className="flex justify-between items-end gap-2">
-          {/* Text Content */}
           <div className="overflow-hidden">
-            {" "}
-            {/* Added overflow-hidden */}
             <h3 className="font-bold text-white text-lg truncate">
               {prompt.title}
-            </h3>{" "}
-            {/* Added truncate */}
+            </h3>
             <p className="text-neutral-300 text-sm line-clamp-2">
               {prompt.prompt}
             </p>
@@ -105,12 +82,11 @@ export default function PromptCard({ prompt }: PromptCardProps) {
               onClick={handleCopy}
               className={`p-3 rounded-full text-white transition-colors duration-200 ${
                 isCopied
-                  ? "bg-green-500/80 hover:bg-green-600/80" // Green when copied
-                  : "bg-white/20 hover:bg-white/30 backdrop-blur-md" // Default style
+                  ? "bg-green-500/80 hover:bg-green-600/80"
+                  : "bg-white/20 hover:bg-white/30 backdrop-blur-md"
               }`}
               aria-label="Copy prompt"
             >
-              {/* Animate between Copy and Check icon */}
               <AnimatePresence mode="wait" initial={false}>
                 {isCopied ? (
                   <motion.div
@@ -135,8 +111,6 @@ export default function PromptCard({ prompt }: PromptCardProps) {
                 )}
               </AnimatePresence>
             </button>
-
-            {/* "Copied!" Notification Text (Optional) */}
             <AnimatePresence>
               {isCopied && (
                 <motion.div
@@ -144,7 +118,7 @@ export default function PromptCard({ prompt }: PromptCardProps) {
                   animate={{ opacity: 1, y: 0 }}
                   exit={{ opacity: 0, y: -10 }}
                   transition={{ duration: 0.3 }}
-                  className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-black/70 text-white text-xs rounded"
+                  className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-black/70 text-white text-xs rounded whitespace-nowrap"
                 >
                   Copied!
                 </motion.div>
