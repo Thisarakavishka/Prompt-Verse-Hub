@@ -25,10 +25,13 @@ const cardVariants = {
 export default function PromptGrid({ prompts }: { prompts: Prompt[] }) {
   return (
     <motion.div
-      className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6"
+      // UPDATED: Changed grid layout to always be max 3 columns
+      className="mt-16 grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6"
       variants={containerVariants}
       initial="hidden"
-      animate="visible"
+      // Changed animate to whileInView for scroll animation
+      whileInView="visible"
+      viewport={{ once: true, amount: 0.1 }} // Start animation when 10% is visible
     >
       {prompts.map((prompt) => (
         <motion.div key={prompt.id} variants={cardVariants}>
