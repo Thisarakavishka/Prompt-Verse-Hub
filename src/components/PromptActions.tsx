@@ -1,7 +1,7 @@
 "use client";
 
 import { useState } from "react";
-import { Copy, Check, Play } from "lucide-react"; // Added Play icon
+import { Copy, Check } from "lucide-react"; 
 import { motion, AnimatePresence } from "framer-motion";
 
 export default function PromptActions({ promptText }: { promptText: string }) {
@@ -11,10 +11,6 @@ export default function PromptActions({ promptText }: { promptText: string }) {
     navigator.clipboard.writeText(promptText);
     setIsCopied(true);
     setTimeout(() => setIsCopied(false), 1000); // Reset after 2 seconds
-  };
-
-  const handleTryThis = () => {
-    console.log("Try This clicked!");
   };
 
   return (

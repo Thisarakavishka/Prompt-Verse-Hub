@@ -1,7 +1,7 @@
 "use client";
 
 import Image from "next/image";
-import { Copy, Heart, Bookmark, Check } from "lucide-react";
+import { Copy, Check } from "lucide-react";
 import { motion, AnimatePresence } from "framer-motion";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
