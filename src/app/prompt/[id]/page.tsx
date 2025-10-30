@@ -9,10 +9,7 @@ import PromptActions from "@/components/PromptActions";
 async function getPromptData(id: string): Promise<Prompt | undefined> {
   const promptId = parseInt(id, 10);
   if (isNaN(promptId)) return undefined;
-  // Make sure the data structure in prompts.json matches the Prompt type
-  // Cast to 'any' temporarily if TS complains about missing fields during development
-  // In production, ensure data and type match perfectly
-  return (promptsData as any[]).find((p) => p.id === promptId);
+  return (promptsData as Prompt[]).find((p) => p.id === promptId);
 }
 
 export async function generateMetadata({
