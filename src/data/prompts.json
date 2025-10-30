@@ -1,0 +1,82 @@
+[
+  {
+    "id": 1,
+    "title": "Cyberpunk Cityscape",
+    "prompt": "A vast, rainy cyberpunk city at night, neon signs reflecting on the wet streets, flying vehicles, 8K, cinematic, volumetric lighting...",
+    "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800",
+    "likes": 241,
+    "creator": "@neoscape",
+    "model": "Midjourney V6",
+    "tags": ["Cyberpunk", "City", "Night", "Cinematic"]
+  },
+  {
+    "id": 2,
+    "title": "Enchanted Forest",
+    "prompt": "A mystical forest with glowing mushrooms, ancient trees with faces, ethereal mist, a small fairy in the distance, fantasy art, Unreal Engine 5 render...",
+    "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800",
+    "likes": 198,
+    "creator": "@artdreamer",
+    "model": "Stable Diffusion XL",
+    "tags": ["Fantasy", "Forest", "Mystical", "Fairy"]
+  },
+  {
+    "id": 3,
+    "title": "Photorealistic Portrait",
+    "prompt": "Close-up portrait of an old man, detailed wrinkles, sharp focus, watery eyes, dramatic side lighting, 50mm lens, f/1.8, hyperrealistic...",
+    "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800",
+    "likes": 452,
+    "creator": "@lensmaster",
+    "model": "DALL-E 3",
+    "tags": ["Portrait", "Realistic", "Old Man", "Dramatic"]
+  },
+  {
+    "id": 4,
+    "title": "Abstract Vaporwave",
+    "prompt": "A 3D render of a surreal landscape, pink grid floor, 80s sun, chrome statue, palm trees, vaporwave aesthetic, retro futurism...",
+    "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800",
+    "likes": 122,
+    "creator": "@retro",
+    "model": "Midjourney V6",
+    "tags": ["Vaporwave", "Abstract", "Retro", "3D"]
+  },
+  {
+    "id": 5,
+    "title": "Samurai Duel",
+    "prompt": "Two samurais dueling in a bamboo forest, dynamic pose, motion blur, Kurosawa style, black and white, high contrast, cinematic...",
+    "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800",
+    "likes": 301,
+    "creator": "@kurosawa",
+    "model": "Stable Diffusion XL",
+    "tags": ["Samurai", "Action", "Black and White", "Cinematic"]
+  },
+  {
+    "id": 6,
+    "title": "Cosmic Nebula",
+    "prompt": "A beautiful deep space nebula, vibrant colors, clusters of stars, Hubble telescope style, space art, 4K, detailed...",
+    "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800",
+    "likes": 589,
+    "creator": "@hubble",
+    "model": "DALL-E 3",
+    "tags": ["Space", "Nebula", "Cosmic", "Colorful"]
+  },
+  {
+    "id": 7,
+    "title": "Minimalist Interior",
+    "prompt": "A modern, minimalist living room, scandinavian design, neutral colors, large window with natural light, clean lines, serene...",
+    "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800",
+    "likes": 176,
+    "creator": "@cleanlines",
+    "model": "Midjourney V6",
+    "tags": ["Interior", "Minimalist", "Scandinavian", "Modern"]
+  },
+  {
+    "id": 8,
+    "title": "Gothic Castle",
+    "prompt": "A dark, ominous gothic castle on a cliff, full moon, bats flying, dramatic, stormy sky, fantasy, Bram Stoker style...",
+    "imageUrl": "https://images.unsplash.com/photo-1506794778202-cad84cf45f1d?q=80&w=800",
+    "likes": 215,
+    "creator": "@dracula",
+    "model": "Stable Diffusion XL",
+    "tags": ["Gothic", "Castle", "Fantasy", "Dark"]
+  }
+]

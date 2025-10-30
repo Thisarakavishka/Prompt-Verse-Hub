@@ -22,7 +22,7 @@ const tickerSectionVariants = {
   visible: {
     opacity: 1,
     transition: {
-      delay: 0.7, // Wait for hero to animate in
+      delay: 0.2, // Can start fading in as user scrolls
     },
   },
 };
@@ -32,7 +32,8 @@ export default function ScrollingTicker() {
 
   return (
     <motion.div
-      className="relative z-10 w-full max-w-6xl mx-auto mt-10 md:mt-10 p-4"
+      // Added py-16 for vertical spacing
+      className="relative z-10 w-full max-w-6xl mx-auto p-4 py-16"
       variants={tickerSectionVariants}
       initial="hidden"
       animate="visible"
@@ -43,18 +44,17 @@ export default function ScrollingTicker() {
 
       {/* This is the ticker itself */}
       <div className="w-full overflow-hidden relative">
-        {/* This applies a fade-out effect to the left and right edges */}
         <div className="absolute top-0 left-0 z-10 w-20 h-full bg-gradient-to-r from-white to-transparent" />
         <div className="absolute top-0 right-0 z-10 w-20 h-full bg-gradient-to-l from-white to-transparent" />
 
         <motion.div
           className="flex gap-4"
           animate={{
-            x: ["-100%", "0%"], // Animate from the end of the first list to the start
+            x: ["-100%", "0%"],
           }}
           transition={{
             ease: "linear",
-            duration: 30, // Adjust duration to change speed
+            duration: 30,
             repeat: Infinity,
           }}
         >
