@@ -2,32 +2,39 @@ import Link from "next/link";
 import promptsData from "@/data/prompts.json";
 import ExploreGridClient from "./ExploreGridClient";
 import { Prompt } from "./PromptCard";
+import { Sparkles } from "lucide-react";
 
 export default function ExploreSection() {
   const displayPrompts = (promptsData as Prompt[]).slice(0, 6);
 
   return (
-    <section className="w-full max-w-6xl mx-auto p-4 py-16 md:py-24">
-      {" "}
-      {/* Added more padding */}
-      {/* Title */}
-      <h2
-        className="text-3xl md:text-4xl font-bold mb-8 md:mb-12 text-center md:text-left" // Responsive text alignment
-      >
-        Trending Prompts
-      </h2>
-      {/* 4. Pass the sliced data to the Client Component for animated grid */}
-      {/* ExploreGridClient handles the 3-column layout and animations */}
+    // CHANGED HERE: 
+    // Removed 'py-10 md:py-16' 
+    // Added 'pt-2 pb-16 md:pt-4 md:pb-24' 
+    // This pulls the section up close to the ticker.
+    <section className="w-full max-w-6xl mx-auto px-4 pt-2 pb-16 md:pt-4 md:pb-24">
+      {/* --- NEW HEADER LAYOUT --- */}
+      <div className="flex flex-col items-center text-center mb-12">
+        <h2 className="text-3xl md:text-5xl font-bold text-neutral-900 tracking-tight">
+          Trending Prompts
+        </h2>
+
+        <p className="mt-4 text-neutral-500 text-lg max-w-2xl">
+          Discover the styles everyone is talking about. Copy, paste, and
+          create.
+        </p>
+      </div>
+
+      {/* --- GRID COMPONENT --- */}
       <ExploreGridClient prompts={displayPrompts} />
-      {/* Explore More Link */}
-      <div className="text-center mt-12 md:mt-16">
-        {" "}
-        {/* Increased margin */}
+
+      {/* --- FOOTER LINK --- */}
+      <div className="text-center mt-12">
         <Link
           href="/explore"
-          className="inline-block bg-neutral-100 border border-neutral-200 text-neutral-800 text-sm font-medium px-6 py-3 rounded-full hover:bg-neutral-200 transition-colors transform hover:scale-105"
+          className="inline-flex items-center justify-center px-8 py-4 text-sm font-medium text-white transition-all duration-200 bg-neutral-900 rounded-full hover:bg-neutral-800 hover:shadow-lg hover:-translate-y-0.5"
         >
-          Explore More Prompts
+          View Full Gallery
         </Link>
       </div>
     </section>
