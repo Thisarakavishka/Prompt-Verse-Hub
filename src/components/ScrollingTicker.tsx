@@ -2,7 +2,6 @@
 
 import { motion } from "framer-motion";
 
-// Added a few more relevant keywords to ensure the loop is long enough
 const keywords = [
   "Photorealistic",
   "Cyberpunk",
@@ -23,7 +22,7 @@ const keywords = [
 
 const tickerVariants = {
   animate: {
-    x: ["0%", "-50%"], // Moves from 0 to -50% (halfway) to create seamless loop
+    x: ["0%", "-50%"],
     transition: {
       x: {
         repeat: Infinity,
@@ -36,23 +35,25 @@ const tickerVariants = {
 };
 
 export default function ScrollingTicker() {
-  // We duplicate the array to create the "seamless" infinite effect
   const duplicatedKeywords = [...keywords, ...keywords];
 
   return (
-    <div className="w-full overflow-hidden bg-white border-y border-neutral-100 py-6">
-      {/* Container constrained to max-width but background is full width */}
-      <div className="relative max-w-6xl mx-auto px-4">
-        {/* Gradient Masks (Fade effect on sides) */}
+    // 1. STRUCTURAL FIX: Matches the Hero/Explore layout exactly
+    <section className="w-full max-w-6xl mx-auto px-4 my-12 md:my-16">
+      {/* 2. VISUAL CONTAINER: Handles the borders and overflow */}
+      {/* Added 'rounded-full' or 'rounded-2xl' to match your card style if desired, currently keeping it clean */}
+      <div className="relative w-full overflow-hidden bg-white py-4">
+        {/* Gradient Left */}
         <div className="absolute top-0 left-0 z-10 w-24 h-full bg-gradient-to-r from-white to-transparent pointer-events-none" />
+
+        {/* Gradient Right */}
         <div className="absolute top-0 right-0 z-10 w-24 h-full bg-gradient-to-l from-white to-transparent pointer-events-none" />
 
-        {/* The Moving Track */}
+        {/* The Track */}
         <motion.div
-          className="flex gap-4 w-max" // w-max ensures it doesn't wrap
+          className="flex gap-4 w-max pl-4" // Added pl-4 to start slightly offset
           variants={tickerVariants}
           animate="animate"
-          // Optional: Pause animation on hover for better UX
           whileHover={{ animationPlayState: "paused" }}
         >
           {duplicatedKeywords.map((keyword, index) => (
@@ -65,6 +66,6 @@ export default function ScrollingTicker() {
           ))}
         </motion.div>
       </div>
-    </div>
+    </section>
   );
 }
