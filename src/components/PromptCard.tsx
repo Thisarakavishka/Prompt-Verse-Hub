@@ -40,8 +40,7 @@ export default function PromptCard({ prompt }: PromptCardProps) {
 
   return (
     <div
-      // CHANGED: aspect-[4/5] -> aspect-square
-      className="relative rounded-4xl overflow-hidden aspect-square group cursor-pointer"
+      className="relative rounded-[2rem] overflow-hidden aspect-square group cursor-pointer border border-neutral-200/60 bg-neutral-100"
       onClick={handleCardClick}
     >
       {/* Background Image */}
@@ -49,82 +48,64 @@ export default function PromptCard({ prompt }: PromptCardProps) {
         src={prompt.imageUrl}
         alt={prompt.title}
         fill
-        className="object-cover transition-transform duration-300 group-hover:scale-105"
+        className="object-cover transition-transform duration-500 ease-out group-hover:scale-110"
         sizes="(max-width: 640px) 100vw, (max-width: 1024px) 50vw, 33vw"
       />
 
-      {/* Top Content */}
+      {/* Gradient Overlay - Made smoother */}
+      <div className="absolute inset-0 bg-gradient-to-t from-black/90 via-black/40 to-transparent opacity-60 group-hover:opacity-80 transition-opacity duration-300" />
+
+      {/* Top Badge */}
       <div className="absolute top-4 left-4 z-10">
-        {" "}
-        {/* Positioned top-left */}
-        <p className="px-2.5 py-1 bg-black/50 backdrop-blur-md text-white text-xs font-medium rounded-full">
-          {" "}
-          {/* Badge styling */}
+        <div className="px-3 py-1 bg-white/20 backdrop-blur-md border border-white/10 text-white text-[10px] font-bold uppercase tracking-wider rounded-full shadow-sm">
           {prompt.model}
-        </p>
+        </div>
       </div>
 
       {/* Bottom Content */}
-      <div className="absolute bottom-0 left-0 w-full p-4 bg-gradient-to-t from-black/80 to-transparent">
-        <div className="flex justify-between items-end gap-2">
+      <div className="absolute bottom-0 left-0 w-full p-5">
+        <div className="flex justify-between items-end gap-3">
           <div className="overflow-hidden">
-            <h3 className="font-bold text-white text-lg truncate">
+            <h3 className="font-bold text-white text-lg leading-tight truncate">
               {prompt.title}
             </h3>
-            <p className="text-neutral-300 text-sm line-clamp-2">
+            <p className="text-neutral-300 text-xs mt-1 line-clamp-1 font-mono opacity-80">
               {prompt.prompt}
             </p>
           </div>
 
-          {/* Copy Button & Notification Area */}
-          <div className="relative flex-shrink-0">
-            <button
-              onClick={handleCopy}
-              className={`p-3 rounded-full text-white transition-colors duration-200 ${
-                isCopied
-                  ? "bg-green-500/80 hover:bg-green-600/80"
-                  : "bg-white/20 hover:bg-white/30 backdrop-blur-md"
-              }`}
-              aria-label="Copy prompt"
-            >
-              <AnimatePresence mode="wait" initial={false}>
-                {isCopied ? (
-                  <motion.div
-                    key="check"
-                    initial={{ scale: 0.5, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0.5, opacity: 0 }}
-                    transition={{ duration: 0.15 }}
-                  >
-                    <Check size={18} />
-                  </motion.div>
-                ) : (
-                  <motion.div
-                    key="copy"
-                    initial={{ scale: 0.5, opacity: 0 }}
-                    animate={{ scale: 1, opacity: 1 }}
-                    exit={{ scale: 0.5, opacity: 0 }}
-                    transition={{ duration: 0.15 }}
-                  >
-                    <Copy size={18} />
-                  </motion.div>
-                )}
-              </AnimatePresence>
-            </button>
-            <AnimatePresence>
-              {isCopied && (
+          {/* Copy Button */}
+          <button
+            onClick={handleCopy}
+            className={`relative flex-shrink-0 w-10 h-10 flex items-center justify-center rounded-full backdrop-blur-md border border-white/10 transition-all duration-200 ${
+              isCopied
+                ? "bg-green-500 text-white"
+                : "bg-white/10 text-white hover:bg-white/20"
+            }`}
+            aria-label="Copy prompt"
+          >
+            <AnimatePresence mode="wait" initial={false}>
+              {isCopied ? (
                 <motion.div
-                  initial={{ opacity: 0, y: 10 }}
-                  animate={{ opacity: 1, y: 0 }}
-                  exit={{ opacity: 0, y: -10 }}
-                  transition={{ duration: 0.3 }}
-                  className="absolute bottom-full left-1/2 -translate-x-1/2 mb-2 px-2 py-1 bg-black/70 text-white text-xs rounded whitespace-nowrap"
+                  key="check"
+                  initial={{ scale: 0.5, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.5, opacity: 0 }}
                 >
-                  Copied!
+                  <Check size={16} />
+                </motion.div>
+              ) : (
+                <motion.div
+                  key="copy"
+                  initial={{ scale: 0.5, opacity: 0 }}
+                  animate={{ scale: 1, opacity: 1 }}
+                  exit={{ scale: 0.5, opacity: 0 }}
+                >
+                  <Copy size={16} />
                 </motion.div>
               )}
             </AnimatePresence>
-          </div>
+          </button>
         </div>
       </div>
     </div>
