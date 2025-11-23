@@ -1,4 +1,5 @@
 import ExploreSection from "@/components/ExploreSection";
+import FeaturedCollections from "@/components/FeaturedCollections";
 import HeroSection from "@/components/HeroSection";
 import ScrollingTicker from "@/components/ScrollingTicker";
 import type { Metadata } from "next";
@@ -15,6 +16,7 @@ export default function Home() {
       <HeroSection />
       <ScrollingTicker />
       <ExploreSection/>
+      <FeaturedCollections/>
     </>
   );
 }
