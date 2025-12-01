@@ -117,6 +117,13 @@ export default function Navbar({ session }: NavbarProps) {
                     exit={{ opacity: 0, y: 10 }}
                     className="absolute top-full right-0 mt-2 w-40 bg-white rounded-xl shadow-xl border border-neutral-100 overflow-hidden"
                   >
+                    <Link
+                      href="/profile"
+                      className="w-full text-left px-4 py-3 text-sm text-neutral-700 hover:bg-neutral-50 flex items-center gap-2 border-b border-neutral-100"
+                      onClick={() => setIsProfileOpen(false)} // Close menu on click
+                    >
+                      <UserIcon size={16} /> My Profile
+                    </Link>
                     <button
                       onClick={() => doLogout()}
                       className="w-full text-left px-4 py-3 text-sm text-red-600 hover:bg-neutral-50 flex items-center gap-2"
@@ -167,7 +174,9 @@ export default function Navbar({ session }: NavbarProps) {
               {session?.user ? (
                 <>
                   <div className="h-px bg-neutral-100 my-1" />
-                  <div className="flex items-center gap-3 p-2">
+
+                  {/* User Info Header */}
+                  <div className="flex items-center gap-3 p-2 mb-2 bg-neutral-50 rounded-lg">
                     {session.user.image && (
                       <Image
                         src={session.user.image}
@@ -177,13 +186,31 @@ export default function Navbar({ session }: NavbarProps) {
                         className="rounded-full"
                       />
                     )}
-                    <span className="font-medium text-sm">
+                    <span className="font-medium text-sm text-neutral-600">
                       {session.user.name}
                     </span>
                   </div>
+
+                  {/* NEW: Mobile Action Links */}
+                  <Link
+                    href="/profile"
+                    className="block font-medium p-2 text-neutral-700 hover:bg-neutral-100 rounded"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    My Profile
+                  </Link>
+
+                  <Link
+                    href="/create"
+                    className="block font-medium p-2 text-neutral-700 hover:bg-neutral-100 rounded"
+                    onClick={() => setIsMobileMenuOpen(false)}
+                  >
+                    Submit Prompt
+                  </Link>
+
                   <button
                     onClick={() => doLogout()}
-                    className="flex items-center gap-2 w-full text-left font-medium p-2 text-red-600 hover:bg-neutral-100 rounded"
+                    className="flex items-center gap-2 w-full text-left font-medium p-2 text-red-600 hover:bg-red-50 rounded mt-1"
                   >
                     <LogOut size={18} /> Sign Out
                   </button>
