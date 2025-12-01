@@ -1,0 +1,105 @@
+// prisma/schema.prisma
+
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  // These use the specific variables Vercel gave you
+  url = env("POSTGRES_PRISMA_URL")
+  directUrl = env("POSTGRES_URL_NON_POOLING")
+}
+
+// 1. User Model (Prepared for NextAuth)
+model User {
+  id            String    @id @default(cuid())
+  name          String?
+  email         String    @unique
+  emailVerified DateTime?
+  image         String?
+  password      String?   // <--- For Email/Password users
+  role          Role      @default(USER)
+  createdAt     DateTime  @default(now())
+  updatedAt     DateTime  @updatedAt
+  
+  accounts      Account[] // <--- Linked Google Accounts
+  prompts       Prompt[]
+  likes         Like[]
+}
+
+model Account {
+  id                 String  @id @default(cuid())
+  userId             String
+  type               String
+  provider           String
+  providerAccountId  String
+  refresh_token      String? @db.Text
+  access_token       String? @db.Text
+  expires_at         Int?
+  token_type         String?
+  scope              String?
+  id_token           String? @db.Text
+  session_state      String?
+
+  user User @relation(fields: [userId], references: [id], onDelete: Cascade)
+
+  @@unique([provider, providerAccountId])
+}
+
+// 2. The Prompt Model
+model Prompt {
+  id          Int       @id @default(autoincrement())
+  title       String
+  prompt      String    @db.Text // The actual prompt text
+  imageUrl    String    // The image link
+  model       String?   // e.g. "Midjourney v6"
+  
+  // Stats
+  views       Int       @default(0)
+  
+  createdAt   DateTime  @default(now())
+  updatedAt   DateTime  @updatedAt
+  
+  // Relations
+  userId      String?   // Optional for now (until we add Auth)
+  user        User?     @relation(fields: [userId], references: [id])
+  
+  tags        String[]  // Stored as a list of strings
+  
+  // Relation to Category
+  categoryId  Int?
+  category    Category? @relation(fields: [categoryId], references: [id])
+  
+  likes       Like[]
+}
+
+// 3. Category Model (For "Featured Collections")
+model Category {
+  id          Int      @id @default(autoincrement())
+  name        String   // e.g. "Cyberpunk Worlds"
+  slug        String   @unique // e.g. "cyberpunk-worlds"
+  imageUrl    String   // Cover image for the Bento Grid
+  description String?
+  
+  prompts     Prompt[]
+}
+
+// 4. Like Model (For Favorites)
+model Like {
+  id        Int      @id @default(autoincrement())
+  createdAt DateTime @default(now())
+  
+  userId    String
+  user      User     @relation(fields: [userId], references: [id])
+  
+  promptId  Int
+  prompt    Prompt   @relation(fields: [promptId], references: [id])
+
+  @@unique([userId, promptId]) // A user can only like a prompt once
+}
+
+enum Role {
+  USER
+  ADMIN
+}

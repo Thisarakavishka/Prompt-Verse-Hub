@@ -1,57 +1,40 @@
 "use client";
 
 import { motion } from "framer-motion";
-import { Sparkles, ArrowRight, ArrowDown, Zap } from "lucide-react"; // Added Zap
+import { Sparkles, ArrowRight, ArrowDown, Zap } from "lucide-react";
 import PromptShowcaseCard from "./PromptShowcaseCard";
 import Link from "next/link";
 import Image from "next/image";
 
-// --- Animation Variants ---
+// --- PREMIUM ANIMATION VARIANTS ---
 const containerVariants = {
   hidden: { opacity: 0 },
   visible: {
     opacity: 1,
     transition: {
-      staggerChildren: 0.2,
+      staggerChildren: 0.1, // Stagger items by 0.1s (Perfect rhythm)
+      delayChildren: 0.1,
     },
   },
 };
 
-const textContainerVariants = {
-  hidden: { opacity: 0 },
-  visible: {
-    opacity: 1,
-    transition: {
-      staggerChildren: 0.1,
-    },
-  },
-};
-
-const letterVariants = {
-  hidden: { opacity: 0, filter: "blur(10px)" },
-  visible: {
-    opacity: 1,
-    filter: "blur(0px)",
-    transition: { duration: 0.5, ease: "easeOut" as const },
-  },
-};
-
-const fadeUpVariants = {
-  hidden: { opacity: 0, y: 20 },
+const itemVariants = {
+  hidden: { opacity: 0, y: 20, filter: "blur(10px)" }, // Blur effect for premium feel
   visible: {
     opacity: 1,
     y: 0,
+    filter: "blur(0px)",
     transition: { duration: 0.6, ease: "easeOut" as const },
   },
 };
 
 const imageRevealVariants = {
-  hidden: { opacity: 0, scale: 0.9, rotate: -2 },
+  hidden: { opacity: 0, scale: 0.95, rotate: -2 },
   visible: {
     opacity: 1,
     scale: 1,
     rotate: 0,
-    transition: { duration: 0.8, ease: "circOut" as const },
+    transition: { duration: 0.8, ease: "circOut" as const, delay: 0.2 },
   },
 };
 
@@ -69,12 +52,8 @@ export default function HeroSection() {
 
   return (
     <motion.section
-      // --- GAP CONTROL 1: Changed 'justify-center' to 'justify-start' ---
-      // 'justify-center' forces it to the middle of the screen. 'justify-start' lets it sit at the top.
-      // Added 'pt-10' or 'pt-0' here if you need fine-tuning.
       className="relative w-full max-w-6xl mx-auto p-4 flex flex-col justify-start pt-10 md:pt-20"
       style={{ minHeight: "calc(100vh - 7rem)" }}
-      variants={containerVariants}
       initial="hidden"
       animate="visible"
     >
@@ -82,35 +61,29 @@ export default function HeroSection() {
       <div className="absolute inset-0 -z-10 h-full w-full bg-white bg-[linear-gradient(to_right,#8080800a_1px,transparent_1px),linear-gradient(to_bottom,#8080800a_1px,transparent_1px)] bg-[size:14px_24px]"></div>
       <div className="absolute right-0 top-0 -z-10 h-[300px] w-[300px] rounded-full bg-orange-400/20 blur-[100px]"></div>
 
-      {/* --- GAP CONTROL 2: Removed 'mt-8' here to minimize space --- */}
       <div className="grid grid-cols-1 lg:grid-cols-2 gap-12 lg:gap-20 items-center">
         {/* --- Left Side: Text Content --- */}
         <motion.div
           className="flex flex-col items-center lg:items-start text-center lg:text-left z-10"
-          variants={textContainerVariants}
+          variants={containerVariants}
         >
-          <motion.h1
-            className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-neutral-900 mb-6"
-            aria-label={headlineText}
-          >
+          {/* Headline - Word by Word Animation */}
+          <h1 className="text-5xl md:text-6xl lg:text-7xl font-bold tracking-tight text-neutral-900 mb-6 leading-tight flex flex-wrap justify-center lg:justify-start gap-x-3 gap-y-1">
             {headlineText.split(" ").map((word, i) => (
-              <span key={i} className="inline-block mr-2 sm:mr-4">
-                {word.split("").map((char, index) => (
-                  <motion.span
-                    key={index}
-                    className="inline-block"
-                    variants={letterVariants}
-                  >
-                    {char}
-                  </motion.span>
-                ))}
-              </span>
+              <motion.span
+                key={i}
+                variants={itemVariants} // Applies the blur/fade to each word
+                className={word.includes("Kickstart") ? "text-orange-600" : ""}
+              >
+                {word}
+              </motion.span>
             ))}
-          </motion.h1>
+          </h1>
 
+          {/* Paragraph */}
           <motion.p
             className="text-lg md:text-xl text-neutral-600 max-w-lg leading-relaxed"
-            variants={fadeUpVariants}
+            variants={itemVariants}
           >
             {paragraphText}
           </motion.p>
@@ -118,7 +91,7 @@ export default function HeroSection() {
           {/* Buttons Group */}
           <motion.div
             className="mt-8 flex flex-col sm:flex-row gap-4 w-full sm:w-auto"
-            variants={fadeUpVariants}
+            variants={itemVariants}
           >
             <Link
               href="/explore"
@@ -137,7 +110,7 @@ export default function HeroSection() {
 
         {/* --- Right Side: The "Hero Composition" --- */}
         <div className="relative hidden lg:block h-[500px] w-full">
-          {/* 1. The Main Art Image */}
+          {/* Main Art Image */}
           <motion.div
             className="absolute top-0 right-0 w-4/5 h-full rounded-[2rem] overflow-hidden shadow-2xl shadow-orange-500/20 border-4 border-white rotate-3"
             variants={imageRevealVariants}
@@ -152,38 +125,36 @@ export default function HeroSection() {
             <div className="absolute inset-0 bg-gradient-to-t from-black/30 to-transparent" />
           </motion.div>
 
-          {/* --- NEW CARD: Top Left --- */}
+          {/* Top Left Card */}
           <motion.div
-            // Positioned top-12 and pulled left (-left-8) to overlap slightly
             className="absolute top-12 -left-15 z-30"
-            initial={{ y: -40, opacity: 0 }} // Animates from TOP down
+            initial={{ y: -20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 1.2, duration: 0.6 }}
+            transition={{ delay: 0.6, duration: 0.5 }}
           >
             <PromptShowcaseCard
               icon={<Zap className="text-yellow-500" />}
               title="Cinematic Lighting"
-              prompt="Volumetric fog, rim light, dramatic shadows, cyberpunk street..."
+              prompt="Volumetric fog, rim light..."
               className="shadow-2xl !w-64 backdrop-blur-xl bg-white/90"
             />
           </motion.div>
 
-          {/* --- EXISTING CARD: Bottom Left --- */}
+          {/* Bottom Left Card */}
           <motion.div
             className="absolute bottom-12 left-0 z-20"
-            initial={{ y: 40, opacity: 0 }} // Animates from BOTTOM up
+            initial={{ y: 20, opacity: 0 }}
             animate={{ y: 0, opacity: 1 }}
-            transition={{ delay: 0.8, duration: 0.6 }}
+            transition={{ delay: 0.8, duration: 0.5 }}
           >
             <PromptShowcaseCard
               icon={<Sparkles className="text-orange-500" />}
               title="Abstract Liquid 3D"
-              prompt="Fluid simulation, iridescent colors, studio lighting, 8k render..."
+              prompt="Fluid simulation, iridescent..."
               className="shadow-2xl !w-72 backdrop-blur-xl bg-white/90"
             />
           </motion.div>
 
-          {/* Decorative background blob */}
           <div className="absolute -bottom-10 -right-10 -z-10 w-64 h-64 bg-blue-400/20 rounded-full blur-[80px]"></div>
         </div>
       </div>
@@ -192,10 +163,9 @@ export default function HeroSection() {
       <motion.button
         onClick={handleScrollDown}
         className="absolute bottom-4 left-1/2 -translate-x-1/2 p-2 text-neutral-400 hover:text-neutral-900 transition-colors"
-        variants={fadeUpVariants}
-        initial="hidden"
-        animate="visible"
-        transition={{ delay: 1.5 }}
+        initial={{ opacity: 0 }}
+        animate={{ opacity: 1 }}
+        transition={{ delay: 1.2, duration: 0.5 }}
         aria-label="Scroll down"
       >
         <motion.div
