@@ -58,7 +58,8 @@ export default async function ProfilePage() {
         {myPrompts.length === 0 ? (
           <div className="text-center py-20 bg-neutral-50 rounded-2xl border-2 border-dashed border-neutral-200">
             <p className="text-neutral-500 font-medium">
-              You haven't uploaded any prompts yet.
+              {/* FIXED: Changed ' to &apos; */}
+              You haven&apos;t uploaded any prompts yet.
             </p>
             <p className="text-sm text-neutral-400 mt-1">
               Share your first creation with the world.
