@@ -10,17 +10,19 @@ import {
 } from "framer-motion";
 import { useState } from "react";
 import Image from "next/image";
-import { doLogout } from "@/app/actions"; // Import the Logout Action
+import { doLogout } from "@/app/actions";
+import { Session } from "next-auth"; // <--- 1. IMPORT THIS
 
+// 2. USE THE CORRECT TYPE
 type NavbarProps = {
-  session: any;
+  session: Session | null;
 };
 
 export default function Navbar({ session }: NavbarProps) {
   const { scrollY } = useScroll();
   const [hidden, setHidden] = useState(false);
   const [isMobileMenuOpen, setIsMobileMenuOpen] = useState(false);
-  const [isProfileOpen, setIsProfileOpen] = useState(false); // For Desktop Dropdown
+  const [isProfileOpen, setIsProfileOpen] = useState(false);
 
   useMotionValueEvent(scrollY, "change", (latest) => {
     const previous = scrollY.getPrevious();
