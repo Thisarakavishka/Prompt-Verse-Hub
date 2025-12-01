@@ -1,6 +1,5 @@
 import Link from "next/link";
 import ExploreGridClient from "./ExploreGridClient";
-import { Prompt } from "./PromptCard";
 import { ArrowRight } from "lucide-react";
 import { prisma } from "@/lib/prisma";
 
