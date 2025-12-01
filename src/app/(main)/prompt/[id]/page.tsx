@@ -1,4 +1,3 @@
-// app/prompt/[id]/page.tsx
 import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
@@ -7,9 +6,9 @@ import BackButton from "@/components/BackButton";
 import PromptActions from "@/components/PromptActions";
 import PromptCard from "@/components/PromptCard";
 import { Calendar, User, Layers, Hash } from "lucide-react";
-import { prisma } from "@/lib/prisma"; // <--- DB Client
+import { prisma } from "@/lib/prisma";
 
-// --- Helper: Fetch specific prompt ---
+// Helper
 async function getPromptData(id: string) {
   const promptId = parseInt(id, 10);
   if (isNaN(promptId)) return null;
@@ -20,19 +19,16 @@ async function getPromptData(id: string) {
   });
 }
 
-// --- Helper: Fetch 3 Related Prompts ---
+// Helper
 async function getRelatedPrompts(currentId: number) {
   const related = await prisma.prompt.findMany({
-    where: {
-      id: { not: currentId }, // Don't show the current one again
-    },
-    take: 3, 
+    where: { id: { not: currentId } },
+    take: 3,
     include: { user: true },
-    orderBy: { views: 'desc' } // Show popular ones
+    orderBy: { views: "desc" },
   });
 
-  // Map to UI format
-  return related.map(p => ({
+  return related.map((p) => ({
     id: p.id,
     title: p.title,
     prompt: p.prompt,
@@ -44,12 +40,15 @@ async function getRelatedPrompts(currentId: number) {
   }));
 }
 
+// --- FIXED METADATA ---
 export async function generateMetadata({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>; // CHANGED: It is now a Promise
 }): Promise<Metadata> {
-  const prompt = await getPromptData(params.id);
+  const { id } = await params; // CHANGED: Await it here
+  const prompt = await getPromptData(id);
+
   if (!prompt) return { title: "Prompt Not Found" };
   return {
     title: `${prompt.title}`,
@@ -57,12 +56,14 @@ export async function generateMetadata({
   };
 }
 
+// --- FIXED PAGE COMPONENT ---
 export default async function PromptDetailPage({
   params,
 }: {
-  params: { id: string };
+  params: Promise<{ id: string }>; // CHANGED: It is now a Promise
 }) {
-  const prompt = await getPromptData(params.id);
+  const { id } = await params; // CHANGED: Await it here
+  const prompt = await getPromptData(id);
 
   if (!prompt) {
     notFound();
@@ -116,7 +117,7 @@ export default async function PromptDetailPage({
               <h1 className="text-3xl md:text-5xl font-bold text-neutral-900 tracking-tight leading-tight">
                 {prompt.title}
               </h1>
-              
+
               <div className="flex flex-wrap items-center gap-4 mt-4 text-sm text-neutral-500">
                 <div className="flex items-center gap-1.5 bg-neutral-100 px-3 py-1.5 rounded-full">
                   <User size={14} />
@@ -152,7 +153,7 @@ export default async function PromptDetailPage({
                 <Layers size={18} className="text-neutral-400" />
                 Configuration
               </h3>
-              
+
               <div className="space-y-4">
                 <div className="flex justify-between items-center py-2 border-b border-neutral-50">
                   <span className="text-neutral-500 text-sm">AI Model</span>
@@ -160,9 +161,11 @@ export default async function PromptDetailPage({
                     {prompt.model || "Unknown"}
                   </span>
                 </div>
-                
+
                 <div className="pt-2">
-                  <span className="text-neutral-500 text-sm block mb-3">Tags</span>
+                  <span className="text-neutral-500 text-sm block mb-3">
+                    Tags
+                  </span>
                   <div className="flex flex-wrap gap-2">
                     {prompt.tags.map((tag) => (
                       <span
@@ -184,14 +187,20 @@ export default async function PromptDetailPage({
         <div className="mt-24 border-t border-neutral-200 pt-12">
           <div className="flex items-center justify-between mb-8">
             <h2 className="text-2xl font-bold">You might also like</h2>
-            <Link href="/explore" className="text-sm font-medium text-neutral-500 hover:text-black">
+            <Link
+              href="/explore"
+              className="text-sm font-medium text-neutral-500 hover:text-black"
+            >
               View all
             </Link>
           </div>
-          
+
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {relatedPrompts.map((related) => (
-              <div key={related.id} className="transform hover:-translate-y-1 transition-transform duration-300">
+              <div
+                key={related.id}
+                className="transform hover:-translate-y-1 transition-transform duration-300"
+              >
                 <PromptCard prompt={related} />
               </div>
             ))}
