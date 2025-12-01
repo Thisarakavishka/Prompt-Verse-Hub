@@ -1,14 +1,48 @@
-// app/login/page.tsx
+"use client";
+
 import { doSocialLogin, doCredentialLogin } from "@/app/actions";
 import Link from "next/link";
-import { Sparkles } from "lucide-react";
+import { Sparkles, Eye, EyeOff, AlertCircle } from "lucide-react"; // Added AlertCircle
+import { useState } from "react";
+import { useRouter } from "next/navigation"; // To handle redirect
 
 export default function LoginPage() {
+  const [showPassword, setShowPassword] = useState(false);
+  const [error, setError] = useState<string | null>(null); // State to hold error messages
+  const [isPending, setIsPending] = useState(false); // State to show loading spinner
+  const router = useRouter();
+
+  // Custom handler for Email/Password Login
+  async function handleSubmit(event: React.FormEvent<HTMLFormElement>) {
+    event.preventDefault();
+    setError(null);
+    setIsPending(true);
+
+    const formData = new FormData(event.currentTarget);
+
+    try {
+      const response = await doCredentialLogin(formData);
+
+      if (response?.error) {
+        setError(response.error);
+        setIsPending(false);
+      } else {
+        // Login Success!
+        router.push("/");
+        router.refresh(); // Refresh navbar to show avatar
+      }
+    } catch (e) {
+      // Use 'e' or console log it if needed, but for user display:
+      console.error(e);
+      setError("An unexpected error occurred. Try again.");
+      setIsPending(false);
+    }
+  }
+
   return (
     <div className="min-h-screen flex items-center justify-center bg-white p-4">
       <div className="w-full max-w-md space-y-8">
-        
-        {/* Header / Logo */}
+        {/* Header */}
         <div className="text-center">
           <Link href="/" className="inline-flex items-center gap-2 mb-6">
             <div className="p-2 bg-orange-50 rounded-full text-orange-600">
@@ -24,6 +58,14 @@ export default function LoginPage() {
           </p>
         </div>
 
+        {/* --- ERROR MESSAGE BOX --- */}
+        {error && (
+          <div className="bg-red-50 text-red-600 p-3 rounded-xl text-sm flex items-center gap-2 border border-red-100 animate-pulse">
+            <AlertCircle size={16} />
+            {error}
+          </div>
+        )}
+
         {/* --- GOOGLE LOGIN --- */}
         <form action={doSocialLogin}>
           <button
@@ -32,7 +74,6 @@ export default function LoginPage() {
             value="google"
             className="w-full flex items-center justify-center gap-3 bg-white border border-neutral-200 text-neutral-700 font-medium px-4 py-3 rounded-xl hover:bg-neutral-50 hover:border-neutral-300 transition-all duration-200 shadow-sm"
           >
-            {/* Simple Google SVG Icon */}
             <svg className="w-5 h-5" viewBox="0 0 24 24">
               <path
                 d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"
@@ -55,7 +96,6 @@ export default function LoginPage() {
           </button>
         </form>
 
-        {/* Divider */}
         <div className="relative">
           <div className="absolute inset-0 flex items-center">
             <div className="w-full border-t border-neutral-200"></div>
@@ -67,50 +107,52 @@ export default function LoginPage() {
           </div>
         </div>
 
-        {/* --- EMAIL/PASSWORD FORM --- */}
-        <form action={doCredentialLogin} className="space-y-4">
+        {/* --- EMAIL/PASSWORD FORM (Changed to onSubmit) --- */}
+        <form onSubmit={handleSubmit} className="space-y-4">
           <div>
-            <label
-              htmlFor="email"
-              className="block text-sm font-medium text-neutral-700 mb-1"
-            >
+            <label className="block text-sm font-medium text-neutral-700 mb-1">
               Email address
             </label>
             <input
               type="email"
               name="email"
-              id="email"
               placeholder="you@example.com"
               required
-              className="w-full px-4 py-3 bg-neutral-50 border border-neutral-200 rounded-xl focus:ring-2 focus:ring-neutral-900 focus:border-neutral-900 outline-none transition-all"
+              className="w-full px-4 py-3 bg-neutral-50 border border-neutral-200 rounded-xl focus:ring-2 focus:ring-neutral-900 outline-none transition-all"
             />
           </div>
+
           <div>
-            <label
-              htmlFor="password"
-              className="block text-sm font-medium text-neutral-700 mb-1"
-            >
+            <label className="block text-sm font-medium text-neutral-700 mb-1">
               Password
             </label>
-            <input
-              type="password"
-              name="password"
-              id="password"
-              placeholder="••••••••"
-              required
-              className="w-full px-4 py-3 bg-neutral-50 border border-neutral-200 rounded-xl focus:ring-2 focus:ring-neutral-900 focus:border-neutral-900 outline-none transition-all"
-            />
+            <div className="relative">
+              <input
+                type={showPassword ? "text" : "password"}
+                name="password"
+                placeholder="••••••••"
+                required
+                className="w-full px-4 py-3 bg-neutral-50 border border-neutral-200 rounded-xl focus:ring-2 focus:ring-neutral-900 outline-none transition-all pr-12"
+              />
+              <button
+                type="button"
+                onClick={() => setShowPassword(!showPassword)}
+                className="absolute right-3 top-1/2 -translate-y-1/2 text-neutral-400 hover:text-neutral-600 transition-colors"
+              >
+                {showPassword ? <Eye size={20} /> : <EyeOff size={20} />}
+              </button>
+            </div>
           </div>
-          
+
           <button
             type="submit"
-            className="w-full bg-neutral-900 text-white font-medium px-4 py-3 rounded-xl hover:bg-neutral-800 transition-colors shadow-lg shadow-neutral-900/20"
+            disabled={isPending}
+            className="w-full bg-neutral-900 text-white font-medium px-4 py-3 rounded-xl hover:bg-neutral-800 transition-colors shadow-lg shadow-neutral-900/20 disabled:opacity-70 disabled:cursor-not-allowed"
           >
-            Sign In
+            {isPending ? "Signing in..." : "Sign In"}
           </button>
         </form>
 
-        {/* Footer Link */}
         <p className="text-center text-sm text-neutral-500">
           Don&apos;t have an account?{" "}
           <Link
